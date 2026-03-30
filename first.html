@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khushi Shah Portfolio</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif;}
+body{
+  background:#000;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* BACKGROUND SHAPES */
+body::before{
+  content:"";
+  position:fixed;
+  width:100%;height:100%;
+  background:radial-gradient(circle at 20% 30%, rgba(255,215,0,0.08), transparent 40%),
+             radial-gradient(circle at 80% 70%, rgba(255,215,0,0.06), transparent 40%);
+  z-index:-1;
+}
+
+/* NAVBAR */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 50px;
+  background:#111;
+  position:sticky;
+  top:0;
+}
+nav h1{color:#FFD700;}
+nav ul{display:flex;gap:25px;list-style:none;}
+nav ul li{cursor:pointer;transition:0.3s;}
+nav ul li:hover{color:#FFD700;}
+
+section{display:none;padding:60px 80px;min-height:100vh;}
+.active{display:block;}
+
+/* HERO */
+.hero{text-align:center;margin-top:80px;position:relative;}
+.hero h2{color:#FFD700;font-size:42px;}
+.hero p{margin-top:15px;color:#ccc;}
+
+/* PROFILE IMAGE CIRCLE */
+.profile-img{
+  width:180px;height:180px;
+  border-radius:50%;
+  overflow:hidden;
+  margin:30px auto;
+  border:3px solid #FFD700;
+  box-shadow:0 0 25px rgba(255,215,0,0.3);
+}
+.profile-img img{
+  width:100%;height:100%;object-fit:cover;
+}
+
+/* CARDS (3D EFFECT) */
+.card{
+  background:#111;
+  padding:25px;
+  border-radius:15px;
+  margin-top:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.8);
+  transition:0.3s;
+}
+.card:hover{
+  transform:translateY(-10px) scale(1.02);
+  box-shadow:0 20px 50px rgba(255,215,0,0.2);
+}
+
+h2{color:#FFD700;margin-bottom:20px;}
+
+/* GALLERY */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+}
+.gallery img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:10px;
+  cursor:pointer;
+  border:2px solid #FFD700;
+}
+
+/* MODAL */
+.modal{
+  display:none;
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.9);
+  justify-content:center;
+  align-items:center;
+}
+.modal img{max-width:80%;max-height:80%;}
+.modal.active{display:flex;}
+
+/* CONTACT BOX */
+.contact-box{
+  max-width:400px;
+  margin:auto;
+  text-align:center;
+  background:#111;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 20px 60px rgba(255,215,0,0.2);
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  background:#111;
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+  <h1>Khushi Shah</h1>
+  <ul>
+    <li onclick="showSection('home')">Home</li>
+    <li onclick="showSection('profile')">Profile</li>
+    <li onclick="showSection('projects')">Projects</li>
+    <li onclick="showSection('education')">Education</li>
+    <li onclick="showSection('contact')">Contact</li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <div class="hero">
+    <h2>Welcome to My Creative Portfolio</h2>
+    <p>Design • Creativity • Development</p>
+
+    <!-- ADD YOUR IMAGE HERE -->
+    <div class="profile-img">
+      <img src="khushi profie.jpeg" alt="My Image">
+    </div>
+
+    <p>"Turning ideas into creative digital experiences"</p>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile">
+  <h2>About Me</h2>
+  <div class="card">
+    
+  <p>I am passionate about creating something new, especially in the fields of design and technology. 
+    <p>I enjoy exploring colors, UI design, and creative problem-solving, along with building 
+        a strong technical foundation.</p><br>
+    <p>I have basic knowledge of <ul>C, C++, HTML, and CSS</ul> and I am continuously working to improve my skills.</p> <br>
+    <p><b>I am eager to learn new technologies, enhance my creativity, and develop solutions that can make 
+    a real-world impact.</b></p><br>
+    <p>I believe in continuous learning and strive to grow both technically and creatively every day.</p>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2>Projects</h2>
+
+  <div class="card">
+    <p><strong>C++ Game</strong></p>
+    <a href="/khushii ppt.pptx">Click Here To Show</a>
+    
+    <p>Logic-based game using C++.</p>
+  </div>
+
+  <div class="card">
+    <p><strong>Design Gallery</strong></p>
+    <div class="gallery">
+      <img src="/1logo.jpeg" onclick="openModal(this.src)">
+      <img src="/2 logo.jpeg" onclick="openModal(this.src)">
+      <img src="/3 logo.jpeg" onclick="openModal(this.src)">
+      <img src="/4 logo.jpeg" onclick="openModal(this.src)">
+      <img src="/5 logo.jpeg" onclick="openModal(this.src)">
+      <img src="/6 logo.jpeg" onclick="openModal(this.src)">
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <h2>Education</h2>
+  <div class="card">
+    <p><strong>B.Tech CSD</strong> - ADIT (CVM University)</p>
+    <p>1st Year</p>
+  </div>
+
+  <div class="card">
+    <p><strong>12th Science</strong></p>
+    <p>Completed with good marks</p>
+  </div>
+
+  <div class="card">
+    <p><strong>10th</strong></p>
+    <p>Completed with good marks</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Get in Touch</h2>
+  <div class="contact-box">
+    <p>Email</p>
+    <h3 style="color:#FFD700;">kashah312@gmail.com</h3><br>
+    <p>Contact Number</p>
+    <h3 style="color:#FFD700;">+91 5689236598</h3><br>
+    <p style="margin-top:10px;">Let’s create something amazing together 🚀</p>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div id="modal" class="modal" onclick="closeModal()">
+  <img id="modalImg">
+</div>
+
+<footer>
+  <p>© 2026 Khushi Shah | Creative Portfolio</p>
+</footer>
+
+<script>
+function showSection(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function openModal(src){
+  document.getElementById('modal').classList.add('active');
+  document.getElementById('modalImg').src = src;
+}
+
+function closeModal(){
+  document.getElementById('modal').classList.remove('active');
+}
+</script>
+
+</body>
+</html>
